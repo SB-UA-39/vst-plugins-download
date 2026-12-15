@@ -9,7 +9,7 @@ Free plugins for Windows x64 (tested in FL Studio). Download from [Releases](htt
 | **GeoSynth**: synth whose timbre comes from a place on the map | instrument | VST3 | [geosynth-v0.2.0](https://github.com/SB-UA-39/vst-plugins-download/releases/tag/geosynth-v0.2.0) |
 | **NADIYA-ART HH**: witch house hi-hat generator | instrument | VST3 | [nadiya-art-hh-v2.3.0](https://github.com/SB-UA-39/vst-plugins-download/releases/tag/nadiya-art-hh-v2.3.0) |
 | **Spuffy**: sound through a GPS receiver under a spoofing attack | effect | VST3 | [spuffy-v0.2.0](https://github.com/SB-UA-39/vst-plugins-download/releases/tag/spuffy-v0.2.0) |
-| **endle$$$$$$$$$$$$$$$$$$$$au$age**: fattener and one-knob riser | effect | VST3 | [endless-sausage-v0.1.0](https://github.com/SB-UA-39/vst-plugins-download/releases/tag/endless-sausage-v0.1.0) |
+| `endle$$$$$$$$$$$$$$$$$$$$au$age`: fattener and one-knob riser | effect | VST3 | [endless-sausage-v0.1.0](https://github.com/SB-UA-39/vst-plugins-download/releases/tag/endless-sausage-v0.1.0) |
 
 ## Install / Встановлення
 
@@ -22,4 +22,4 @@ Free plugins for Windows x64 (tested in FL Studio). Download from [Releases](htt
 ## Source code / Код
 
 Each release includes `<plugin>-<version>-source.zip` with the plugin's full source code.
-Licenses: BLCKY and Spuffy GPL-3.0, GeoSynth, NADIYA-ART HH and endle$$…au$age AGPL-3.0 (see LICENSE inside each zip).
+Licenses: BLCKY and Spuffy GPL-3.0, GeoSynth, NADIYA-ART HH and `endle$$…au$age` AGPL-3.0 (see LICENSE inside each zip).
