@@ -85,7 +85,7 @@ h3.long{font-size:34px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .igb .ic{width:22px;height:22px}
 
 /* how-to */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin:150px 0 120px;padding-top:56px;border-top:1px solid rgba(255,255,255,.1)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin:150px 0 0;padding-bottom:140px;padding-top:56px;border-top:1px solid rgba(255,255,255,.1)}
 .how .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(255,255,255,.4);margin-bottom:18px}
 .how h3{font-family:Outfit;font-weight:300;font-size:30px;letter-spacing:-.02em;margin-bottom:12px;line-height:1.2}
 .how p{font-size:15px;line-height:1.65;color:rgba(255,255,255,.6)}
