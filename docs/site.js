@@ -129,4 +129,18 @@
   function fit() { document.body.style.zoom = innerWidth > 900 ? Math.min(1, innerWidth / 1920) : 1; }
   fit();
   addEventListener('resize', fit);
+
+  // Noise bands: the top one grows in as you scroll down from the top,
+  // the bottom one shrinks away as you reach the end of the page.
+  var root = document.documentElement;
+  function bands() {
+    var y = scrollY, max = root.scrollHeight - innerHeight, d = innerHeight * 0.6;
+    var t = Math.max(0, Math.min(1, y / d));
+    var b = Math.max(0, Math.min(1, (max - y) / d));
+    root.style.setProperty('--t', t.toFixed(3));
+    root.style.setProperty('--b', b.toFixed(3));
+  }
+  bands();
+  addEventListener('scroll', bands, { passive: true });
+  addEventListener('resize', bands);
 })();
