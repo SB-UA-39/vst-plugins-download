@@ -105,6 +105,47 @@
     link.setAttribute('aria-label', 'Download ' + a.querySelector('h3').textContent);
   });
 
+  // GoatCounter events (dashboard: kr-witchhouse.goatcounter.com). No-op if the script is blocked.
+  function track(path, title) {
+    var gc = window.goatcounter;
+    if (gc && gc.count) gc.count({ path: path, title: title || path, event: true });
+  }
+
+  // Count Download clicks per plugin.
+  cards.forEach(function (a) {
+    var slug = a.getAttribute('data-slug');
+    a.querySelector('.dl').addEventListener('click', function () { track('download/' + slug, 'Download ' + slug); });
+  });
+
+  // Poll: which platform/DAW people want. One vote per chip per browser.
+  var WANT = ['Mac', 'Ableton', 'Pro Tools', 'Logic', 'Bitwig', 'Reaper', 'Linux'];
+  function voted(key) { try { return localStorage.getItem(key) === '1'; } catch (e) { return false; } }
+  function remember(key) { try { localStorage.setItem(key, '1'); } catch (e) {} }
+  cards.forEach(function (a) {
+    var slug = a.getAttribute('data-slug');
+    var box = el('div', 'want');
+    box.appendChild(text('div', 'wq', 'Want it somewhere else?'));
+    var list = el('div', 'wl');
+    WANT.forEach(function (w) {
+      var id = w.toLowerCase().replace(/\s+/g, '-');
+      var key = 'want:' + slug + ':' + id;
+      var b = text('button', 'wc', w);
+      b.type = 'button';
+      function done() { b.classList.add('on'); b.disabled = true; b.setAttribute('aria-pressed', 'true'); }
+      b.setAttribute('aria-pressed', 'false');
+      if (voted(key)) done();
+      b.addEventListener('click', function () {
+        if (voted(key)) return;
+        track('want/' + slug + '/' + id, 'Want ' + slug + ' on ' + w);
+        remember(key); done();
+        box.querySelector('.wq').textContent = 'Thanks, noted';
+      });
+      list.appendChild(b);
+    });
+    box.appendChild(list);
+    a.querySelector('.txt').appendChild(box);
+  });
+
   fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (releases) {

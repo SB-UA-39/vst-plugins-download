@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Download stats</title>
+<style>
+body{margin:0;padding:40px 24px;background:#060607;color:#ddd;font:15px/1.5 'IBM Plex Mono',ui-monospace,monospace}
+h1{font-weight:400;font-size:20px;margin:0 0 6px}
+p{color:#888;margin:0 0 24px}
+a{color:#9be37a}
+table{border-collapse:collapse;min-width:min(720px,100%)}
+th,td{text-align:left;padding:8px 14px;border-bottom:1px solid #222}
+td.n,th.n{text-align:right}
+tr.sum td{color:#fff;border-bottom:1px solid #444}
+</style>
+</head>
+<body>
+<h1>Download stats</h1>
+<p>From GitHub Releases. Visits, regions and poll votes: <a href="https://kr-witchhouse.goatcounter.com">GoatCounter</a>.</p>
+<table><thead><tr><th>Release / file</th><th class="n">Downloads</th></tr></thead><tbody id="t"><tr><td colspan="2">Loading…</td></tr></tbody></table>
+<script>
+(function () {
+  var t = document.getElementById('t');
+  function row(cls, a, b) {
+    var tr = document.createElement('tr'); if (cls) tr.className = cls;
+    var x = document.createElement('td'); x.textContent = a;
+    var y = document.createElement('td'); y.className = 'n'; y.textContent = b;
+    tr.appendChild(x); tr.appendChild(y); return tr;
+  }
+  fetch('https://api.github.com/repos/SB-UA-39/vst-plugins-download/releases?per_page=100')
+    .then(function (r) { if (!r.ok) throw new Error('GitHub API ' + r.status); return r.json(); })
+    .then(function (rels) {
+      t.textContent = '';
+      var total = 0;
+      rels.forEach(function (r) {
+        var assets = (r.assets || []).filter(function (a) { return /\.zip$/i.test(a.name); });
+        var sum = assets.reduce(function (s, a) { return s + a.download_count; }, 0);
+        total += sum;
+        t.appendChild(row('sum', r.tag_name, sum));
+        assets.forEach(function (a) { t.appendChild(row('', '  ' + a.name, a.download_count)); });
+      });
+      t.appendChild(row('sum', 'Total', total));
+    })
+    .catch(function (e) { t.textContent = ''; t.appendChild(row('', 'Could not load: ' + e.message + ' (try again in an hour)', '')); });
+})();
+</script>
+</body>
+</html>
