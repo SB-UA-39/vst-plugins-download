@@ -128,6 +128,16 @@
     a.querySelector('.dl').addEventListener('click', function () {
       var os = this.getAttribute('data-os') || 'windows';
       track('download/' + slug + '/' + os, 'Download ' + slug + ' (' + os + ')');
+      // Gentle reminder: the label turns into "Thanks ♥" and a small Support link shows up for a few seconds.
+      var btn = this, label = btn.querySelector('span'), act = btn.parentNode;
+      if (!SUPPORT_URL || act.querySelector('.thx')) return;
+      var old = label.textContent;
+      label.textContent = 'Thanks \u2665';
+      var s = text('a', 'thx', '\u2665 Support the artist');
+      s.href = SUPPORT_URL; s.target = '_blank'; s.rel = 'noopener';
+      s.addEventListener('click', function () { track('support/' + slug, 'Support after ' + slug); });
+      btn.insertAdjacentElement('afterend', s);
+      setTimeout(function () { label.textContent = old; s.remove(); }, 12000);
     });
   });
 

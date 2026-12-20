@@ -67,6 +67,9 @@ h3.long{font-size:34px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .txt p{margin-top:14px;max-width:640px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.72)}
 .act{display:flex;flex-direction:column;align-items:center;gap:16px;flex:none}
 .dl{width:136px;height:136px;border-radius:50%;background:var(--c);color:#0b0b0c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:Outfit;font-weight:500;font-size:16px;box-shadow:0 0 50px -6px var(--c);transition:transform .2s,box-shadow .2s}
+.thx{font-size:13px;color:#f1efec;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 14px;background:rgba(18,18,20,.55);white-space:nowrap;animation:thxin .4s ease}
+.thx:hover{border-color:rgba(255,255,255,.6)}
+@keyframes thxin{from{opacity:0;transform:translateY(-4px)}}
 .dl:hover{transform:scale(1.05);box-shadow:0 0 70px -2px var(--c)}
 .dl .ic{width:26px;height:26px;stroke-width:2}
 .seg{display:flex;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:3px;background:rgba(0,0,0,.35)}
