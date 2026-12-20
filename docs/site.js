@@ -95,6 +95,13 @@
   });
   document.querySelectorAll('.socials').forEach(function (box) { box.appendChild(socials()); });
 
+  var OS_SHORT = { windows: 'Win', macos: 'Mac', linux: 'Linux' };
+  var OS_ICON = {
+    windows: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z" fill="currentColor"/></svg>',
+    macos: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.3 5.6 8.2 4.8 9.6c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8s1.8.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.6-4zM14.1 5.5c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z" fill="currentColor"/></svg>',
+    linux: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-2.2 0-3.4 1.9-3.4 4.3 0 1.4.4 2.3-.6 3.8-1.3 1.9-2.8 4-2.8 6.6 0 .8.2 1.4.5 1.9-.9.6-1.2 1.4-.4 2 1.1.8 3.3.4 4.4-.4.9.3 2.8.4 4.6 0 1.1.8 3.3 1.2 4.4.4.8-.6.5-1.4-.4-2 .3-.5.5-1.1.5-1.9 0-2.6-1.5-4.7-2.8-6.6-1-1.5-.6-2.4-.6-3.8 0-2.4-1.2-4.3-3.4-4.3zm-1.3 3.4a.7.9 0 1 1 0 1.8.7.9 0 0 1 0-1.8zm2.6 0a.7.9 0 1 1 0 1.8.7.9 0 0 1 0-1.8zM12 8.2c.8 0 1.6.4 1.6.8S12.8 10 12 10s-1.6-.6-1.6-1 .8-.8 1.6-.8z" fill="currentColor"/></svg>'
+  };
+
   // Visitor's system, to pick the main Download button.
   var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') + ' ' + navigator.userAgent;
   var MY_OS = /Mac|iPhone|iPad/i.test(plat) ? 'macos' : (/Linux/i.test(plat) && !/Android/i.test(plat)) ? 'linux' : 'windows';
@@ -155,26 +162,29 @@
         if (!builds.length && assets[0]) builds = [{ os: 'windows', name: 'Windows', zip: assets[0] }];
         var main = builds.filter(function (b) { return b.os === MY_OS; })[0] || builds[0];
         var link = a.querySelector('.dl');
-        link.href = main ? main.zip.browser_download_url : rel.html_url;
-        if (main) {
-          link.setAttribute('data-os', main.os);
-          link.setAttribute('aria-label', 'Download ' + a.querySelector('h3').textContent + ' for ' + main.name);
+        var title = a.querySelector('h3').textContent;
+        function choose(b) {
+          link.href = b.zip.browser_download_url;
+          link.setAttribute('data-os', b.os);
+          link.setAttribute('aria-label', 'Download ' + title + ' for ' + b.name);
         }
-        var ver = a.querySelector('.ver');
-        if (ver) ver.textContent = 'v' + re.exec(rel.tag_name)[1] + (main && builds.length > 1 ? ' · ' + main.name : '');
-        // Other systems as small links under the button; only those that have a zip in the release.
-        var alt = a.querySelector('.alt');
-        var others = builds.filter(function (b) { return b !== main; });
-        if (alt && others.length) {
-          alt.appendChild(document.createTextNode('Also for '));
-          others.forEach(function (b, i) {
-            if (i) alt.appendChild(document.createTextNode(' · '));
-            var l = text('a', '', b.name);
-            l.href = b.zip.browser_download_url;
-            l.addEventListener('click', function () { track('download/' + slug + '/' + b.os, 'Download ' + slug + ' (' + b.os + ')'); });
-            alt.appendChild(l);
+        if (!main) { link.href = rel.html_url; return; }
+        choose(main);
+        // System switch under the button (Win · Mac · Linux), only when the release has more than one build.
+        var seg = a.querySelector('.seg');
+        if (!seg || builds.length < 2) return;
+        builds.forEach(function (b) {
+          var btn = el('button', b === main ? 'on' : '', OS_ICON[b.os] + '<span>' + OS_SHORT[b.os] + '</span>');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', b === main ? 'true' : 'false');
+          btn.setAttribute('aria-label', b.name);
+          btn.addEventListener('click', function () {
+            seg.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+            btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+            choose(b);
           });
-        }
+          seg.appendChild(btn);
+        });
       });
     })
     .catch(function () { /* keep fallback links */ });

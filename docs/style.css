@@ -71,11 +71,12 @@ h3.long{font-size:34px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .dl{width:136px;height:136px;border-radius:50%;background:var(--c);color:#0b0b0c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:Outfit;font-weight:500;font-size:16px;box-shadow:0 0 50px -6px var(--c);transition:transform .2s,box-shadow .2s}
 .dl:hover{transform:scale(1.05);box-shadow:0 0 70px -2px var(--c)}
 .dl .ic{width:26px;height:26px;stroke-width:2}
-.alt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:rgba(255,255,255,.45);text-align:center}
-.alt:empty{display:none}
-.alt a{color:var(--c);white-space:nowrap}
-.alt a:hover{text-decoration:underline}
-.ver{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:rgba(255,255,255,.45);min-height:1em}
+.seg{display:flex;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:3px;background:rgba(0,0,0,.35)}
+.seg:empty{display:none}
+.seg button{font:500 12px 'IBM Plex Mono',monospace;padding:6px 12px;border:0;border-radius:99px;background:none;color:rgba(255,255,255,.6);display:flex;gap:6px;align-items:center;cursor:pointer;transition:color .2s,background .2s}
+.seg button:hover{color:#fff}
+.seg button.on{background:var(--c);color:#0b0b0c}
+.seg svg{width:13px;height:13px}
 
 /* instagram block */
 .ig{display:flex;justify-content:space-between;align-items:center;margin:40px 0 110px;padding:44px 48px;border-radius:32px;background:linear-gradient(120deg,rgba(255,122,26,.16),rgba(160,74,224,.16),rgba(47,107,255,.16));border:1px solid rgba(255,255,255,.1)}
@@ -131,7 +132,7 @@ article{height:auto;border-radius:24px;background:#0c0c0e}
 h3{font-size:36px}h3.long{font-size:18px}
 .txt p{font-size:15px}
 .act{flex-direction:row;flex-wrap:wrap;gap:10px 16px}
-.alt{flex-basis:100%;text-align:left}
+
 .dl{width:auto;height:auto;flex-direction:row;padding:12px 22px;border-radius:99px;gap:10px}
 .dl .ic{width:20px;height:20px}
 .msoc{display:grid;gap:12px;margin:44px 0 20px}
