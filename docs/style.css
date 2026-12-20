@@ -7,7 +7,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f1efec;outline-offset:3p
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* background */
-.fog{position:absolute;top:0;bottom:0;left:240px;width:1440px;background:radial-gradient(1100px 800px at 150px 150px,#ff7a1a66,transparent 70%),radial-gradient(900px 700px at 1350px 500px,#1f8f8866,transparent 70%),radial-gradient(900px 700px at 200px 1100px,#ff7a1a66,transparent 70%),radial-gradient(1000px 800px at 1300px 1750px,#2fb0a666,transparent 70%),radial-gradient(1000px 800px at 150px 2450px,#a04ae066,transparent 70%),radial-gradient(900px 700px at 1350px 3150px,#2f6bff66,transparent 70%),radial-gradient(1000px 800px at 200px 3850px,#e8552f66,transparent 70%),radial-gradient(900px 700px at 1300px 4600px,#6a3ad066,transparent 70%);filter:blur(50px)}
+.fog{position:absolute;top:0;bottom:0;left:240px;width:1440px;background:url(icon-512.png) center top/1440px 1440px repeat-y;filter:blur(36px) brightness(1.7) saturate(1.2);opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 .grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 .w{position:relative;padding:0 360px}
 
