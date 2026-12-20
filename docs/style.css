@@ -48,7 +48,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f1efec;outline-offset:3p
 header{padding:190px 0 130px}
 h1{font-family:Outfit;font-weight:200;font-size:112px;line-height:1.0;letter-spacing:-.04em}
 h1 em{font-style:normal;opacity:.45}
-.chip{display:inline-block;vertical-align:middle;margin-left:26px;font-family:'Space Grotesk';font-weight:700;font-size:22px;letter-spacing:-.01em;color:#f1efec;border:2px solid #f1efec;border-radius:10px;padding:6px 14px;transform:translateY(-14px) rotate(-8deg)}
+.chip{display:inline-block;transition:background .2s,color .2s;vertical-align:middle;margin-left:26px;font-family:'Space Grotesk';font-weight:700;font-size:22px;letter-spacing:-.01em;color:#f1efec;border:2px solid #f1efec;border-radius:10px;padding:6px 14px;transform:translateY(-14px) rotate(-8deg)}
 
 /* plugin cards */
 .list{display:flex;flex-direction:column;gap:56px}
@@ -141,6 +141,7 @@ footer{margin-top:120px;display:flex;justify-content:space-between;align-items:c
 @keyframes plateturn{0%,100%{transform:rotateY(-16deg) rotateZ(-1deg)}50%{transform:rotateY(16deg) rotateZ(1.2deg)}}
 @media(prefers-reduced-motion:reduce){.rail .tracks .song{animation:none}}
 
+a.chip:hover{background:#f1efec;color:#0b0b0c}
 /* mobile */
 .mob{display:none}
 @media(max-width:900px){
