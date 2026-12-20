@@ -117,32 +117,15 @@
     a.querySelector('.dl').addEventListener('click', function () { track('download/' + slug, 'Download ' + slug); });
   });
 
-  // Poll: which platform/DAW people want. One vote per chip per browser.
-  var WANT = ['Mac', 'Ableton', 'Pro Tools', 'Logic', 'Bitwig', 'Reaper', 'Linux'];
-  function voted(key) { try { return localStorage.getItem(key) === '1'; } catch (e) { return false; } }
-  function remember(key) { try { localStorage.setItem(key, '1'); } catch (e) {} }
+  // "Want it somewhere else?" line under the tags: links to Threads, clicks counted as want/<slug>.
   cards.forEach(function (a) {
     var slug = a.getAttribute('data-slug');
     var box = el('div', 'want');
-    box.appendChild(text('div', 'wq', 'Want it somewhere else?'));
-    var list = el('div', 'wl');
-    WANT.forEach(function (w) {
-      var id = w.toLowerCase().replace(/\s+/g, '-');
-      var key = 'want:' + slug + ':' + id;
-      var b = text('button', 'wc', w);
-      b.type = 'button';
-      function done() { b.classList.add('on'); b.disabled = true; b.setAttribute('aria-pressed', 'true'); }
-      b.setAttribute('aria-pressed', 'false');
-      if (voted(key)) done();
-      b.addEventListener('click', function () {
-        if (voted(key)) return;
-        track('want/' + slug + '/' + id, 'Want ' + slug + ' on ' + w);
-        remember(key); done();
-        box.querySelector('.wq').textContent = 'Thanks, noted';
-      });
-      list.appendChild(b);
-    });
-    box.appendChild(list);
+    box.appendChild(document.createTextNode('Want it somewhere else? '));
+    var l = text('a', '', 'Write me on Threads ↗');
+    l.href = THREADS; l.target = '_blank'; l.rel = 'noopener';
+    l.addEventListener('click', function () { track('want/' + slug, 'Want ' + slug + ' elsewhere (Threads)'); });
+    box.appendChild(l);
     a.querySelector('.txt').appendChild(box);
   });
 
