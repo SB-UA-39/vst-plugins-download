@@ -88,7 +88,8 @@ h3.long{font-size:34px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .igb .ic{width:22px;height:22px}
 
 
-footer{display:flex;justify-content:space-between;align-items:center;padding:36px 0 56px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(255,255,255,.45)}
+footer .note{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em}
+footer{margin-top:120px;display:flex;justify-content:space-between;align-items:center;padding:36px 0 56px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(255,255,255,.45)}
 .logo{font-family:Outfit;font-weight:500;font-size:15px;letter-spacing:-.01em;color:rgba(255,255,255,.8)}
 .logo span{opacity:.45;font-weight:300}
 .fl{display:flex;gap:22px;align-items:center}
