@@ -95,6 +95,17 @@
   });
   document.querySelectorAll('.socials').forEach(function (box) { box.appendChild(socials()); });
 
+  var OS_SHORT = { windows: 'Win', macos: 'Mac', linux: 'Linux' };
+  var OS_ICON = {
+    windows: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z" fill="currentColor"/></svg>',
+    macos: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.3 5.6 8.2 4.8 9.6c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8s1.8.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.6-4zM14.1 5.5c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z" fill="currentColor"/></svg>',
+    linux: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-2.2 0-3.4 1.9-3.4 4.3 0 1.4.4 2.3-.6 3.8-1.3 1.9-2.8 4-2.8 6.6 0 .8.2 1.4.5 1.9-.9.6-1.2 1.4-.4 2 1.1.8 3.3.4 4.4-.4.9.3 2.8.4 4.6 0 1.1.8 3.3 1.2 4.4.4.8-.6.5-1.4-.4-2 .3-.5.5-1.1.5-1.9 0-2.6-1.5-4.7-2.8-6.6-1-1.5-.6-2.4-.6-3.8 0-2.4-1.2-4.3-3.4-4.3zm-1.3 3.4a.7.9 0 1 1 0 1.8.7.9 0 0 1 0-1.8zm2.6 0a.7.9 0 1 1 0 1.8.7.9 0 0 1 0-1.8zM12 8.2c.8 0 1.6.4 1.6.8S12.8 10 12 10s-1.6-.6-1.6-1 .8-.8 1.6-.8z" fill="currentColor"/></svg>'
+  };
+
+  // Visitor's system, to pick the main Download button.
+  var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') + ' ' + navigator.userAgent;
+  var MY_OS = /Mac|iPhone|iPad/i.test(plat) ? 'macos' : (/Linux/i.test(plat) && !/Android/i.test(plat)) ? 'linux' : 'windows';
+
   // Download buttons: newest release whose tag is "<slug>-v<version>".
   var cards = document.querySelectorAll('article[data-slug]');
   cards.forEach(function (a) {
@@ -103,6 +114,33 @@
     // Fallback until the API answers (or if it is rate-limited): the releases list filtered by plugin.
     link.href = 'https://github.com/' + REPO + '/releases?q=' + encodeURIComponent(slug + '-v') + '&expanded=true';
     link.setAttribute('aria-label', 'Download ' + a.querySelector('h3').textContent);
+  });
+
+  // GoatCounter events (dashboard: kr-witchhouse.goatcounter.com). No-op if the script is blocked.
+  function track(path, title) {
+    var gc = window.goatcounter;
+    if (gc && gc.count) gc.count({ path: path, title: title || path, event: true });
+  }
+
+  // Count Download clicks per plugin.
+  cards.forEach(function (a) {
+    var slug = a.getAttribute('data-slug');
+    a.querySelector('.dl').addEventListener('click', function () {
+      var os = this.getAttribute('data-os') || 'windows';
+      track('download/' + slug + '/' + os, 'Download ' + slug + ' (' + os + ')');
+    });
+  });
+
+  // "Want it somewhere else?" line under the tags: links to Threads, clicks counted as want/<slug>.
+  cards.forEach(function (a) {
+    var slug = a.getAttribute('data-slug');
+    var box = el('div', 'want');
+    box.appendChild(document.createTextNode('Making music on something else? '));
+    var l = text('a', '', 'Drop me a line on Threads, I read everything ↗');
+    l.href = THREADS; l.target = '_blank'; l.rel = 'noopener';
+    l.addEventListener('click', function () { track('want/' + slug, 'Want ' + slug + ' elsewhere (Threads)'); });
+    box.appendChild(l);
+    a.querySelector('.txt').appendChild(box);
   });
 
   fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
@@ -114,13 +152,39 @@
         var rel = releases.filter(function (r) { return !r.draft && !r.prerelease && re.test(r.tag_name); })
           .sort(function (x, y) { return new Date(y.published_at) - new Date(x.published_at); })[0];
         if (!rel) return;
-        var assets = rel.assets || [];
-        var zip = assets.filter(function (x) { return /windows.*\.zip$/i.test(x.name) && !/source/i.test(x.name); })[0] ||
-                  assets.filter(function (x) { return /\.zip$/i.test(x.name) && !/source/i.test(x.name); })[0];
+        var assets = (rel.assets || []).filter(function (x) { return /\.zip$/i.test(x.name) && !/source/i.test(x.name); });
+        function pick(re) { return assets.filter(function (x) { return re.test(x.name); })[0]; }
+        var builds = [
+          { os: 'windows', name: 'Windows', zip: pick(/windows/i) },
+          { os: 'macos', name: 'macOS', zip: pick(/mac/i) },
+          { os: 'linux', name: 'Linux', zip: pick(/linux/i) }
+        ].filter(function (b) { return b.zip; });
+        if (!builds.length && assets[0]) builds = [{ os: 'windows', name: 'Windows', zip: assets[0] }];
+        var main = builds.filter(function (b) { return b.os === MY_OS; })[0] || builds[0];
         var link = a.querySelector('.dl');
-        link.href = zip ? zip.browser_download_url : rel.html_url;
-        var ver = a.querySelector('.ver');
-        if (ver) ver.textContent = 'v' + re.exec(rel.tag_name)[1];
+        var title = a.querySelector('h3').textContent;
+        function choose(b) {
+          link.href = b.zip.browser_download_url;
+          link.setAttribute('data-os', b.os);
+          link.setAttribute('aria-label', 'Download ' + title + ' for ' + b.name);
+        }
+        if (!main) { link.href = rel.html_url; return; }
+        choose(main);
+        // System switch under the button (Win · Mac · Linux), only when the release has more than one build.
+        var seg = a.querySelector('.seg');
+        if (!seg || builds.length < 2) return;
+        builds.forEach(function (b) {
+          var btn = el('button', b === main ? 'on' : '', OS_ICON[b.os] + '<span>' + OS_SHORT[b.os] + '</span>');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', b === main ? 'true' : 'false');
+          btn.setAttribute('aria-label', b.name);
+          btn.addEventListener('click', function () {
+            seg.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+            btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+            choose(b);
+          });
+          seg.appendChild(btn);
+        });
       });
     })
     .catch(function () { /* keep fallback links */ });
