@@ -12,9 +12,9 @@
   // spotify: track link like https://open.spotify.com/track/<id>.
   // With a link the card plays inline (Spotify embed); without one it opens the artist page.
   var TRACKS = [
-    { title: 'Dying Siren', time: '2:47', spotify: '', cover: 'radial-gradient(circle at 30% 30%,#ff7a1a,#3a0d00 70%)' },
-    { title: 'Щедрик (Witch house remix)', time: '2:10', spotify: '', cover: 'radial-gradient(circle at 30% 30%,#2fb0a6,#04201d 70%)' },
-    { title: 'д̴е̷ ̛з̵а̕к̸і́нч͞и͞т͘ьс̵я тв̵о͞я̴ іс̸т͢о͏р̛і͞я к҉о͏л̕и д̵ощ зм҉иє̕ кр̸ов͢', time: '3:42', spotify: '', cover: 'radial-gradient(circle at 30% 30%,#a04ae0,#1a0630 70%)' }
+    { title: 'Dying Siren', time: '2:47', spotify: 'https://open.spotify.com/track/4AwYdOVXR3Uo8jH6DMiKO0', cover: 'url(https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d14d747e4c657563f9dce210) center/cover, radial-gradient(circle at 30% 30%,#ff7a1a,#3a0d00 70%)' },
+    { title: 'Your Fall - My Fall', time: '1:40', spotify: 'https://open.spotify.com/track/7FhRl5Now03p6dwVS8LQr5', cover: 'url(https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023f097758088ca575dfbcbe1d) center/cover, radial-gradient(circle at 30% 30%,#2fb0a6,#04201d 70%)' },
+    { title: 'д̴е̷ ̛з̵а̕к̸і́нч͞и͞т͘ьс̵я тв̵о͞я̴ іс̸т͢о͏р̛і͞я к҉о͏л̕и д̵ощ зм҉иє̕ кр̸ов͢', time: '3:42', spotify: 'https://open.spotify.com/track/4zcdzFTcYAeyq1gZ3hg7fw', cover: 'url(https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c6305ebe2f28881f6015f3f8) center/cover, radial-gradient(circle at 30% 30%,#a04ae0,#1a0630 70%)' }
   ];
   var WAVE = [20,14,6,10,18,16,8,8,16,18,10,6,14,20,12,4,12,20,14,6,10,18,16,8,8,16,18,10];
 
