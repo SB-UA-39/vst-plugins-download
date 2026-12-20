@@ -128,8 +128,8 @@
   cards.forEach(function (a) {
     var slug = a.getAttribute('data-slug');
     var box = el('div', 'want');
-    box.appendChild(document.createTextNode('Want it somewhere else? '));
-    var l = text('a', '', 'Write me on Threads ↗');
+    box.appendChild(document.createTextNode('Making music on something else? '));
+    var l = text('a', '', 'Drop me a line on Threads, I read everything ↗');
     l.href = THREADS; l.target = '_blank'; l.rel = 'noopener';
     l.addEventListener('click', function () { track('want/' + slug, 'Want ' + slug + ' elsewhere (Threads)'); });
     box.appendChild(l);
