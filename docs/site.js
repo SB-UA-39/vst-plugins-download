@@ -7,7 +7,7 @@
   var IG = 'https://www.instagram.com/kr_witchhouse_official';
   var THREADS = 'https://www.threads.com/@kr_witchhouse_official';
   // Leave empty to hide the Support block.
-  var SUPPORT_URL = ''; // TODO: donate link from Sergii
+  var SUPPORT_URL = 'https://donatello.to/kryvo_rizh';
 
   // spotify: track link like https://open.spotify.com/track/<id>.
   // With a link the card plays inline (Spotify embed); without one it opens the artist page.
@@ -45,7 +45,7 @@
     var cover = el('div', 'cover'); cover.style.background = t.cover;
     var meta = el('div', 'sm');
     meta.appendChild(text('div', 'st', t.title));
-    meta.appendChild(text('div', 'sa', 'Kryvø_Rizh · ' + t.time));
+    meta.appendChild(text('div', 'sa', t.time));
     card.appendChild(cover); card.appendChild(meta); card.appendChild(el('div', 'pl', PLAY));
     if (first) {
       var w = el('div', 'wave'); w.setAttribute('aria-hidden', 'true');
@@ -72,12 +72,12 @@
   function socials() {
     var frag = document.createDocumentFragment();
     var ig = el('a', 'soc ig2',
-      '<div class="si">' + IG_ICON + '</div><div><div class="sn">New tracks first</div>' +
-      '<div class="sd">Snippets, demos and late-night studio bits</div><div class="hd">@kr_witchhouse_official</div></div>');
+      '<div class="si">' + IG_ICON + '</div><div><div class="sn">Follow along</div>' +
+      '<div class="sd">What I&#39;m making, as it happens</div><div class="hd">@kr_witchhouse_official</div></div>');
     ig.href = IG; ig.target = '_blank'; ig.rel = 'noopener';
     var th = el('a', 'soc th',
-      '<div class="si" aria-hidden="true">@</div><div><div class="sn">Write to me here</div>' +
-      '<div class="sd">Ideas, bugs, collabs: just drop a line on Threads</div><div class="hd">@kr_witchhouse_official</div></div>');
+      '<div class="si" aria-hidden="true">@</div><div><div class="sn">Drop me a line</div>' +
+      '<div class="sd">Music talk, collabs, anything</div><div class="hd">@kr_witchhouse_official</div></div>');
     th.href = THREADS; th.target = '_blank'; th.rel = 'noopener';
     frag.appendChild(ig); frag.appendChild(th);
     if (SUPPORT_URL) {
@@ -128,6 +128,16 @@
     a.querySelector('.dl').addEventListener('click', function () {
       var os = this.getAttribute('data-os') || 'windows';
       track('download/' + slug + '/' + os, 'Download ' + slug + ' (' + os + ')');
+      // Gentle reminder: the label turns into "Thanks ♥" and a small Support link shows up for a few seconds.
+      var btn = this, label = btn.querySelector('span'), act = btn.parentNode;
+      if (!SUPPORT_URL || act.querySelector('.thx')) return;
+      var old = label.textContent;
+      label.textContent = 'Thanks \u2665';
+      var s = text('a', 'thx', '\u2665 Support the artist');
+      s.href = SUPPORT_URL; s.target = '_blank'; s.rel = 'noopener';
+      s.addEventListener('click', function () { track('support/' + slug, 'Support after ' + slug); });
+      btn.insertAdjacentElement('afterend', s);
+      setTimeout(function () { label.textContent = old; s.remove(); }, 12000);
     });
   });
 
@@ -135,8 +145,8 @@
   cards.forEach(function (a) {
     var slug = a.getAttribute('data-slug');
     var box = el('div', 'want');
-    box.appendChild(document.createTextNode('Making music on something else? '));
-    var l = text('a', '', 'Drop me a line on Threads, I read everything ↗');
+    box.appendChild(document.createTextNode('Something missing? '));
+    var l = text('a', '', "Write me, I'm around ↗");
     l.href = THREADS; l.target = '_blank'; l.rel = 'noopener';
     l.addEventListener('click', function () { track('want/' + slug, 'Want ' + slug + ' elsewhere (Threads)'); });
     box.appendChild(l);
