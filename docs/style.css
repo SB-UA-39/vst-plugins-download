@@ -67,12 +67,14 @@ article{position:relative;height:600px;border-radius:32px;overflow:hidden;box-sh
 h3{font-family:Outfit;font-weight:500;font-size:52px;letter-spacing:-.035em;line-height:1}
 h3.long{font-size:34px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .txt p{margin-top:14px;max-width:640px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.72)}
-.tags{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;list-style:none}
-.tags li{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:5px 11px}
 .act{display:flex;flex-direction:column;align-items:center;gap:16px;flex:none}
 .dl{width:136px;height:136px;border-radius:50%;background:var(--c);color:#0b0b0c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:Outfit;font-weight:500;font-size:16px;box-shadow:0 0 50px -6px var(--c);transition:transform .2s,box-shadow .2s}
 .dl:hover{transform:scale(1.05);box-shadow:0 0 70px -2px var(--c)}
 .dl .ic{width:26px;height:26px;stroke-width:2}
+.alt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:rgba(255,255,255,.45);text-align:center}
+.alt:empty{display:none}
+.alt a{color:var(--c);white-space:nowrap}
+.alt a:hover{text-decoration:underline}
 .ver{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:rgba(255,255,255,.45);min-height:1em}
 
 /* instagram block */
@@ -84,13 +86,6 @@ h3.long{font-size:34px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .igb:hover{transform:scale(1.04)}
 .igb .ic{width:22px;height:22px}
 
-/* how-to */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin:150px 0 0;padding-bottom:140px;padding-top:56px;border-top:1px solid rgba(255,255,255,.1)}
-.how .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(255,255,255,.4);margin-bottom:18px}
-.how h3{font-family:Outfit;font-weight:300;font-size:30px;letter-spacing:-.02em;margin-bottom:12px;line-height:1.2}
-.how p{font-size:15px;line-height:1.65;color:rgba(255,255,255,.6)}
-.how a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.3)}
-.how code{font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.07);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
 
 footer{display:flex;justify-content:space-between;align-items:center;padding:36px 0 56px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(255,255,255,.45)}
 .logo{font-family:Outfit;font-weight:500;font-size:15px;letter-spacing:-.01em;color:rgba(255,255,255,.8)}
@@ -135,12 +130,12 @@ article{height:auto;border-radius:24px;background:#0c0c0e}
 .body{position:static;flex-direction:column;align-items:flex-start;padding:20px 20px 22px;gap:16px}
 h3{font-size:36px}h3.long{font-size:18px}
 .txt p{font-size:15px}
-.act{flex-direction:row}
+.act{flex-direction:row;flex-wrap:wrap;gap:10px 16px}
+.alt{flex-basis:100%;text-align:left}
 .dl{width:auto;height:auto;flex-direction:row;padding:12px 22px;border-radius:99px;gap:10px}
 .dl .ic{width:20px;height:20px}
 .msoc{display:grid;gap:12px;margin:44px 0 20px}
 .ig{flex-direction:column;align-items:flex-start;gap:22px;padding:28px 22px;margin:24px 0 60px}
 .ig h2{font-size:38px}.ig .h{font-size:12px}
-.how{grid-template-columns:1fr;gap:28px;margin:60px 0}
 footer{flex-direction:column;gap:12px;align-items:flex-start}
 }

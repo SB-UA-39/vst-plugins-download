@@ -95,6 +95,10 @@
   });
   document.querySelectorAll('.socials').forEach(function (box) { box.appendChild(socials()); });
 
+  // Visitor's system, to pick the main Download button.
+  var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') + ' ' + navigator.userAgent;
+  var MY_OS = /Mac|iPhone|iPad/i.test(plat) ? 'macos' : (/Linux/i.test(plat) && !/Android/i.test(plat)) ? 'linux' : 'windows';
+
   // Download buttons: newest release whose tag is "<slug>-v<version>".
   var cards = document.querySelectorAll('article[data-slug]');
   cards.forEach(function (a) {
@@ -114,7 +118,10 @@
   // Count Download clicks per plugin.
   cards.forEach(function (a) {
     var slug = a.getAttribute('data-slug');
-    a.querySelector('.dl').addEventListener('click', function () { track('download/' + slug, 'Download ' + slug); });
+    a.querySelector('.dl').addEventListener('click', function () {
+      var os = this.getAttribute('data-os') || 'windows';
+      track('download/' + slug + '/' + os, 'Download ' + slug + ' (' + os + ')');
+    });
   });
 
   // "Want it somewhere else?" line under the tags: links to Threads, clicks counted as want/<slug>.
@@ -138,13 +145,36 @@
         var rel = releases.filter(function (r) { return !r.draft && !r.prerelease && re.test(r.tag_name); })
           .sort(function (x, y) { return new Date(y.published_at) - new Date(x.published_at); })[0];
         if (!rel) return;
-        var assets = rel.assets || [];
-        var zip = assets.filter(function (x) { return /windows.*\.zip$/i.test(x.name) && !/source/i.test(x.name); })[0] ||
-                  assets.filter(function (x) { return /\.zip$/i.test(x.name) && !/source/i.test(x.name); })[0];
+        var assets = (rel.assets || []).filter(function (x) { return /\.zip$/i.test(x.name) && !/source/i.test(x.name); });
+        function pick(re) { return assets.filter(function (x) { return re.test(x.name); })[0]; }
+        var builds = [
+          { os: 'windows', name: 'Windows', zip: pick(/windows/i) },
+          { os: 'macos', name: 'macOS', zip: pick(/mac/i) },
+          { os: 'linux', name: 'Linux', zip: pick(/linux/i) }
+        ].filter(function (b) { return b.zip; });
+        if (!builds.length && assets[0]) builds = [{ os: 'windows', name: 'Windows', zip: assets[0] }];
+        var main = builds.filter(function (b) { return b.os === MY_OS; })[0] || builds[0];
         var link = a.querySelector('.dl');
-        link.href = zip ? zip.browser_download_url : rel.html_url;
+        link.href = main ? main.zip.browser_download_url : rel.html_url;
+        if (main) {
+          link.setAttribute('data-os', main.os);
+          link.setAttribute('aria-label', 'Download ' + a.querySelector('h3').textContent + ' for ' + main.name);
+        }
         var ver = a.querySelector('.ver');
-        if (ver) ver.textContent = 'v' + re.exec(rel.tag_name)[1];
+        if (ver) ver.textContent = 'v' + re.exec(rel.tag_name)[1] + (main && builds.length > 1 ? ' · ' + main.name : '');
+        // Other systems as small links under the button; only those that have a zip in the release.
+        var alt = a.querySelector('.alt');
+        var others = builds.filter(function (b) { return b !== main; });
+        if (alt && others.length) {
+          alt.appendChild(document.createTextNode('Also for '));
+          others.forEach(function (b, i) {
+            if (i) alt.appendChild(document.createTextNode(' · '));
+            var l = text('a', '', b.name);
+            l.href = b.zip.browser_download_url;
+            l.addEventListener('click', function () { track('download/' + slug + '/' + b.os, 'Download ' + slug + ' (' + b.os + ')'); });
+            alt.appendChild(l);
+          });
+        }
       });
     })
     .catch(function () { /* keep fallback links */ });
