@@ -139,7 +139,7 @@ footer{margin-top:120px;display:flex;justify-content:space-between;align-items:c
 .rail .tracks .song:nth-child(3){animation-duration:9.5s;animation-delay:-5s}
 .rail .tracks .song:hover,.rail .tracks .song[aria-expanded="true"]{animation-play-state:paused}
 @keyframes plateturn{0%,100%{transform:rotateY(-16deg) rotateZ(-1deg)}50%{transform:rotateY(16deg) rotateZ(1.2deg)}}
-@media(prefers-reduced-motion:reduce){.rail .tracks .song{animation:none}}
+@media(prefers-reduced-motion:reduce){.rail .tracks .song,.mtracks .song{animation:none}}
 
 a.chip:hover{background:#f1efec;color:#0b0b0c}
 /* mobile */
@@ -155,7 +155,17 @@ h1{font-size:50px;line-height:1.02}
 .mtr{margin-bottom:34px}.mtr .rh{margin-bottom:12px}
 .mtracks{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
 .mtracks::-webkit-scrollbar{display:none}
-.mtracks .song{flex:0 0 80%;scroll-snap-align:start}
+.mtracks{gap:16px;padding:6px 2px 14px;perspective:700px}
+.mtracks .song{flex:0 0 168px;scroll-snap-align:start;display:block;position:relative;width:168px;height:168px;padding:0;border-radius:12px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 24px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none;transform-origin:50% -26px;animation:plateturn 7s ease-in-out infinite}
+.mtracks .song::before{content:"";position:absolute;left:50%;top:7px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#1a1410;border:2px solid #d9772b;z-index:3}
+.mtracks .song .cover{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.mtracks .song .sm{position:absolute;left:0;right:0;bottom:0;padding:44px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.82));z-index:2}
+.mtracks .song .pl{position:absolute;right:10px;bottom:34px;width:34px;height:34px;z-index:3}
+.mtracks .song .wave{display:none}
+.mtracks .song.on .sm{padding-bottom:12px}
+.mtracks .embed{position:absolute;left:0;right:0;bottom:0;width:100%;height:80px;margin:0;border-radius:0 0 12px 12px;z-index:5}
+.mtracks .song:nth-child(2){animation-duration:8.5s;animation-delay:-2.5s}.mtracks .song:nth-child(3){animation-duration:9.5s;animation-delay:-5s}
+.mtracks .song[aria-expanded="true"]{animation-play-state:paused}
 .mtr .sp{margin-top:14px}
 .list{gap:26px}
 article{height:auto;border-radius:24px;background:#0c0c0e}
